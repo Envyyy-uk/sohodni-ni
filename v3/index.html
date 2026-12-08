@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сьогодні ні, версія 3</title>
+<meta name="description" content="Сьогодні ні, версія 3: дремеді. Сторіз із тусовки потрапляє в сімейний чат тітки Тамари, і в Дані сім днів, щоб зняти мамі на ювілей щось краще.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a film's own page, quiet and nocturnal
+   IDEA a screenplay printed for a night shoot: title card over the city, then typed pages
+   PICTURE full-bleed London rooftops at 05:47, lit windows, a red night bus crossing
+   COLOUR night ink #0d1222, dawn haze #8ea2c4, paper #eef0f5, bus red #e0302a as the one accent
+   TYPE Unbounded for the title, Courier Prime for the script, Manrope for notes
+   LAYOUT scene fills first screen, title in the sky's quiet corner; script below in one calm column */
+:root{color-scheme:dark;--bg:#0d1222;--deep:#080b16;--ink:#e9ecf3;--mute:#9aa6bf;--haze:#8ea2c4;--red:#e0302a;--line:#232b44;--panel:#131a2e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.hero{position:relative;min-height:min(92svh,860px);display:grid;align-content:start;overflow:hidden;background:linear-gradient(#070a14 0%,#111933 55%,#2a3557 82%,#4a5878 100%)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.htext{position:relative;z-index:2;padding:clamp(40px,8vh,96px) max(5vw,16px) 0;max-width:760px}
+.time{font:700 15px "Courier Prime",monospace;color:var(--haze);margin:0 0 14px}
+h1{font:700 clamp(44px,9vw,104px)/1 Unbounded,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.log{font-size:clamp(16px,1.7vw,19px);line-height:1.55;color:#d6dcea;max-width:34em;margin:20px 0 0}
+.meta{margin:18px 0 0;color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;color:var(--mute);padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
+nav a.on{color:#fff;background:var(--red)}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font:700 clamp(28px,4vw,40px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 32px;max-width:40em}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cast div{background:var(--bg);padding:22px}
+.cast b{display:block;font:700 17px "Courier Prime",monospace;margin-bottom:6px}
+.cast b span{color:var(--mute);font-weight:400}
+.cast p{margin:0;color:#c9d0df;font-size:15px}
+.script{background:#eef0f5;color:#14182a}
+.script h2{color:#0d1222}
+.script .sub{color:#56607a}
+.page{max-width:720px;margin:0 auto;font:17px/1.6 "Courier Prime",monospace}
+.part{border-top:2px solid #0d1222;padding-top:28px;margin-top:56px}
+.part:first-of-type{margin-top:0}
+.scene{margin:0 0 40px}
+.slug{font-weight:700;margin:0 0 12px;display:flex;gap:14px}
+.slug i{font-style:normal;color:var(--red);min-width:2ch}
+.page p{margin:0 0 12px}
+.chr{margin:18px 0 0 !important;padding-left:38%;font-weight:700}
+.dlg{padding:0 12% 0 20%}
+.par{padding-left:30%;color:#56607a;font-style:italic;margin:0 !important}
+.card{text-align:center;font-weight:700;letter-spacing:.04em;margin:22px 0 !important}
+.title{font:700 13px Manrope,sans-serif;color:#56607a;margin:0 0 6px !important}
+.loop{list-style:none;padding:0;margin:0 0 16px;border-left:3px solid var(--red)}
+.loop li{padding:4px 0 4px 18px}
+.loop b{font-weight:700}
+.month{display:inline-block;background:#0d1222;color:#eef0f5;padding:2px 10px;margin:14px 0 8px}
+.fmt{font-style:italic;color:#b3261e;font-size:15px;margin:0 0 10px !important}
+.chat{list-style:none;padding:0;margin:6px 0 16px;display:flex;flex-direction:column;gap:6px;font:15px/1.45 Manrope,system-ui,sans-serif}
+.chat li{max-width:82%;padding:8px 13px;border-radius:18px 18px 18px 6px;background:#dce1ec;color:#14182a;align-self:flex-start}
+.chat li.me{align-self:flex-end;background:var(--red);color:#fff;border-radius:18px 18px 6px 18px}
+.chat small{display:block;font-size:11px;font-weight:600;color:#56607a;letter-spacing:.02em}
+.chat .vn{font-family:"Courier Prime",monospace;color:#2b4fd6}
+.chap{font:700 13px/1.3 Unbounded,sans-serif;color:var(--red);text-transform:uppercase;letter-spacing:.06em;margin:0 0 12px !important}
+.cut{text-align:right;margin:8px 0 28px !important;color:#56607a}
+.notes .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 48px}
+.notes h3{font:700 18px Unbounded,sans-serif;margin:0 0 12px}
+.notes ul{margin:0;padding-left:18px;color:#c9d0df}
+.notes li{margin-bottom:10px}
+.notes li b{color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td:nth-child(2){white-space:nowrap;font-family:"Courier Prime",monospace}
+footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer b{font-family:Unbounded,sans-serif;color:var(--ink)}
+@keyframes drive{from{transform:translateX(-360px)}to{transform:translateX(1560px)}}
+.bus{animation:drive 38s linear infinite}
+@media(prefers-reduced-motion:reduce){.bus{animation:none;transform:translateX(780px)}html{scroll-behavior:auto}}
+@media(max-width:600px){.page{font-size:15px}.chr{padding-left:22%}.dlg{padding:0 0 0 10%}.par{padding-left:16%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mute)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg id="city" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="htext">
+    <p class="time">Серія 1 · «Тітка Тамара все бачить»</p>
+    <h1>Сьогодні ні</h1>
+    <p class="log">Даня обіцяв мамі на 50-річчя хвилину Лондона. Натомість у сторіз випадкової дівчини з'явилась хвилина Дані з тусовки, і за дві години її переслала в сімейний чат тітка Тамара. Тепер у нього сім днів, щоб зняти щось краще, ніж те, що вже бачив увесь Житомир.</p>
+    <p class="meta">Пілот вебсеріалу · версія 3, дремеді · 22–25 хвилин · 16+</p>
+  </div>
+</header>
+
+<nav><div class="scroll">
+  <a href="#cast">Персонажі</a><a href="#style">Стиль</a><a href="#act1">Частина 1</a><a href="#act2">Частина 2</a><a href="#act3">Частина 3</a><a href="#notes">Як знімати</a><a href="../">← Усі версії</a>
+</div></nav>
+
+<section class="band" id="cast"><div class="wrap">
+  <h2>Персонажі</h2>
+  <p class="sub">Ансамбль. У кожного своя маленька катастрофа і своя серія наперед.</p>
+  <div class="cast">
+    <div><b>ДАНЯ <span>22</span></b><p>Із Житомира, у Лондоні три місяці. Колись знімав весілля, тепер знімає тільки себе, в чернетки. Добрий, незграбний, бреше мамі так погано, що це майже мило.</p></div>
+    <div><b>ЛІЗА <span>22</span></b><p>Каже все, що думає, одразу і вголос. Пише курсову з соціології про «самотність у діаспорі» і чесно визнає, що Даня — її польове дослідження.</p></div>
+    <div><b>РОМА <span>25</span></b><p>Діджей власних тус, вдень на будові. 412 демок, 41 підписник. Вважає себе ментором Дані. Порадам Роми не можна вірити жодній, крім однієї.</p></div>
+    <div><b>ДЖЕС <span>23</span></b><p>Сусідка, медсестра-практикантка на нічних змінах. Говорить мало, бачить усе. Єдина в пілоті, хто знає, як виглядає ранок після чужої туси з лікарняного боку.</p></div>
+    <div><b>МАМА (ГАЛЯ) <span>49 → 50</span></b><p>Вчителька фізики в Житомирі. Записує голосові на шість хвилин, пише «Синку» з великої літери навіть посеред речення.</p></div>
+    <div><b>ТІТКА ТАМАРА <span>56</span></b><p>Мамина сестра. Сидить в Інстаграмі «тільки подивитися онуків подруги». Бачить усе. Пересилає все. Головний детектив пілоту.</p></div>
+    <div><b>КІРАН <span>19</span></b><p>Купує в Дані об'єктив, бо «завтра запускає канал». Справді запускає.</p></div>
+  </div>
+</div></section>
+
+<section class="band" id="style" style="padding-top:0"><div class="wrap">
+  <h2>Стиль версії 3</h2>
+  <p class="sub">Орієнтир — українська підліткова дремеді «Секс, Інста і ЗНО» (режисер Антоніо Лукіч): відверто, смішно і без моралізаторства. Історія, персонажі й репліки тут свої, запозичено тільки тон.</p>
+  <div class="cast">
+    <div><b>Відверто, але не 18+</b><p>Персонажі говорять про секс, контрацепцію, кайф і самотність прямо, як говорять у 22. Показуємо так само мало, як у версіях 1 і 2: поцілунок, клац, ранок.</p></div>
+    <div><b>Незручний гумор</b><p>Смішне народжується з пауз, ніяковості й того, що люди кажуть не те. Жартів «у камеру» немає, персонажі завжди серйозні, смішно глядачу.</p></div>
+    <div><b>Статична камера</b><p>Широкі фронтальні плани зі штатива, персонажі стоять у кадрі, як на родинному фото. Камера рухається тільки вночі, і тоді вона п'яна разом із Данею.</p></div>
+    <div><b>Іронічні титри</b><p>Кожен епізод пілоту відкривається титром-заголовком, як розділ у підручнику: «Тема 4. Про безпеку».</p></div>
+    <div><b>Соцмережі як сюжет</b><p>Сторіз, сімейний чат і коментарі не декорація: саме вони запускають кризу і саме вони її закривають.</p></div>
+    <div><b>Драма без попередження</b><p>Сцена може бути смішною до останньої репліки, а потім раптом перестати. Сміх не скасовує біль, а підводить до нього.</p></div>
+  </div>
+</div></section>
+
+<section class="band script"><div class="page">
+  <h2>Сценарій</h2>
+  <p class="sub">20 сцен, три частини. Червоні титри — розділи на екрані. Бульбашки — текст поверх кадру.</p>
+
+  <div class="part" id="act1">
+    <h2>Частина 1. Сторіз</h2>
+
+    <div class="scene"><p class="slug"><i>1</i>ІНТ. КУХНЯ МАМИ, ЖИТОМИР — ДЕНЬ</p>
+      <p class="chap">Тема 1. Що ми знаємо про Лондон</p>
+      <p>Статичний фронтальний план, як родинне фото. За столом МАМА (49) і ТІТКА ТАМАРА (56). Між ними торт-«наполеон» на пробу і телефон на підставці з книжок. Обидві дивляться в камеру телефона, ніби там сидить Даня.</p>
+      <p class="chr">МАМА</p><p class="dlg">Синку, привіт. Це голосове, але з відео. Тома каже, так можна.</p>
+      <p class="chr">ТАМАРА</p><p class="dlg">Можна. Це кружечок.</p>
+      <p class="chr">МАМА</p><p class="dlg">У п'ятницю мені п'ятдесят. Подарунків не треба. Зніми мені свій Лондон. Хоч хвилинку. Щоб я на ювілеї показала.</p>
+      <p class="chr">ТАМАРА</p><p class="par">(у камеру, суворо)</p><p class="dlg">І щоб без дівок.</p>
+      <p class="chr">МАМА</p><p class="dlg">Тома!</p>
+      <p class="chr">ТАМАРА</p><p class="dlg">А шо? Я Інстаграм дивлюсь. Я знаю, шо там у тих Лондонах.</p>
+      <p>Пауза. Обидві дивляться в камеру. Ніхто не знає, як зупинити запис. Тамара тягнеться до телефона.</p>
+      <p class="card">СЬОГОДНІ НІ</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>2</i>ІНТ. КІМНАТА ДАНІ — ДЕНЬ</p>
+      <p class="chap">Тема 2. Режим дня</p>
+      <p>14:10. Той самий фронтальний план, але тут ДАНЯ (22) лежить на ліжку обличчям у подушку. Над ним на шафі кофр із камерою, на ремінці мамою вишите червоне «ДАНЯ».</p>
+      <p>Телефон на подушці грає кружечок мами. Ми чуємо тільки кінець: «…і щоб без дівок. — Тома! —». Даня, не піднімаючи голови, тисне «пауза».</p>
+      <ul class="chat">
+        <li><small>LANDLORD</small>Rent. Friday. Last day.</li>
+        <li><small>ЖТ у ЛДН 🇺🇦🇬🇧 · РОМА</small>сьогодні в мене. хто не прийде, того видаляю з чату</li>
+        <li><small>ЖТ у ЛДН 🇺🇦🇬🇧 · РОМА</small>Даня особливо</li>
+        <li class="me">зніму мам, обіцяю ❤️</li>
+        <li class="me">буду</li>
+      </ul>
+      <p>Він дивиться в стелю.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(стелі)</p><p class="dlg">На годинку.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>3</i>ІНТ. СПІЛЬНА КУХНЯ — 19:00</p>
+      <p class="chap">Тема 3. Сусіди</p>
+      <p>ДЖЕС (23) у медичній формі їсть пластівці стоячи. Даня в чистій сорочці бризкається дезодорантом так довго, що Джес відступає на крок.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Morning.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">It's seven p.m.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">For me it's breakfast. For you it's… (дивиться на дезодорант) …a decision.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">One drink.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ., уже на виході)</p><p class="dlg">That's what they all say at A&amp;E.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>4</i>ІНТ. КВАРТИРА РОМИ — НІЧ</p>
+      <p class="chap">Тема 4. Наставництво</p>
+      <p>Камера вперше рушає з місця, хитається разом із Данею. LED-стрічки, дим, кільцева лампа. РОМА (25) обіймає Даню однією рукою, в другій тримає миску з презервативами, як із цукерками.</p>
+      <p class="chr">РОМА</p><p class="dlg">Правило дому номер один.</p>
+      <p>Кидає Дані в нагрудну кишеню два.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Я на годинку.</p>
+      <p class="chr">РОМА</p><p class="dlg">Тоді один повернеш.</p>
+      <p>Рукостискання, трохи довше, ніж треба. У долоні Дані щось лишається. Рома підморгує.</p>
+      <p class="chr">РОМА</p><p class="dlg">А це правило номер два. Але воно не обов'язкове.</p>
+      <p>Двері ванної. Ми лишаємось ззовні. Шум води. Двері відчиняються, і музика стає ширшою, ніби під водою. LED розтягується в смуги.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>5</i>ІНТ. КВАРТИРА РОМИ, ВІТАЛЬНЯ — ПІЗНІШЕ</p>
+      <p class="chap">Тема 5. Польове дослідження</p>
+      <p>ЛІЗА (22) знімає Даню на сторіз з ліхтариком. У фокусі, але краї пливуть, світло розходиться кругами.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">Скажи щось для моєї курсової.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Яка тема?</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">«Самотність молодих мігрантів».</p>
+      <p class="chr">ДАНЯ</p><p class="par">(в камеру, на всі зуби)</p><p class="dlg">Мені не самотньо!</p>
+      <p class="chr">ЛІЗА</p><p class="par">(вимикає запис, задоволена)</p><p class="dlg">Ідеальний респондент.</p>
+      <p>Вона тягне його танцювати. Цей кадр, Даня з розкритими руками, мокрий, щасливий, сміється в об'єктив, — запам'ятайте його. Його побачить весь Житомир.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>6</i>ІНТ. ПІД'ЇЗД БУДИНКУ ДАНІ — НІЧ</p>
+      <p class="chap">Тема 6. Про безпеку</p>
+      <p>Світло на таймері. Ліза й Даня цілуються на сходах. Вона раптом відсторонюється, дуже серйозна.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">Стоп. Ми ж обоє цього хочемо, так?</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">…Так.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">І в тебе є?</p>
+      <p>Даня мовчки дістає з нагрудної кишені два. Ліза дивиться на них, потім на нього.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">Два. Амбітно.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Це Рома.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">Передай Ромі, що він — єдиний дорослий у цьому місті.</p>
+      <p>Вона сміється і цілує його знову. Клац: світло на таймері гасне. Темрява, сміх.</p>
+      <p class="cut">СКЛЕЙКА НА:</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>7</i>ІНТ. КІМНАТА ДАНІ — РАНОК</p>
+      <p class="chap">Тема 7. Наслідки</p>
+      <p>Фронтальний план. Сіре світло. Ліза вже одягнена, сидить на краю ліжка, взувається. Даня в ковдрі по шию.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">Було класно. Серйозно.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Дякую.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">Але ти двічі назвав мене Аня.</p>
+      <p>Довга пауза. Даня не дихає.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">…Хто така Аня?</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">От і я хотіла спитати.</p>
+      <p>Вона цілує його в лоб, як дитину, і йде. На дзеркалі помадою: «@liza.idk 🙃 (не Аня)».</p>
+      <p>Телефон. 9:16, фронтальна камера. Даня записує чернетку:</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Окей. П'ятниця була. З завтра знімаю мамі відео. З завтра.</p>
+      <p>«Чернетки (90)». І одразу, згори:</p>
+      <ul class="chat">
+        <li><small>РОДИНА ❤️ · ТІТКА ТАМАРА</small><span class="vn">▶ відео 0:14</span></li>
+        <li><small>РОДИНА ❤️ · ТІТКА ТАМАРА</small>Галю, це твій??? В ЛОНДОНІ НА РОБОТІ???</li>
+        <li><small>РОДИНА ❤️ · ДЯДЬКО ВАЛЄРА</small>👍</li>
+      </ul>
+      <p>Даня відкриває відео. Це сторіз Лізи. Він мокрий, щасливий, із розкритими руками: «Мені не самотньо!». Позначка внизу: «liza.idk · 2,3 тис. переглядів».</p>
+      <p class="chr">ДАНЯ</p><p class="par">(тихо)</p><p class="dlg">Як?..</p>
+      <p>Він гортає вниз. «ТАМАРА: Мені Ірина з третього під'їзду скинула, в неї донька в Лондоні». Повідомлення «Галина прочитала» з'являється під кожним рядком.</p>
+      <p>Мама нічого не пише. Три крапки з'являються і зникають. З'являються і зникають.</p>
+      <p class="cut">Кінець частини 1.</p>
+    </div>
+  </div>
+
+  <div class="part" id="act2">
+    <h2>Частина 2. Сім днів</h2>
+
+    <div class="scene"><p class="slug"><i>8</i>МОНТАЖНА ПОСЛІДОВНІСТЬ — «ПЛАН»</p>
+      <p class="chap">Тема 8. Кризовий менеджмент</p>
+      <p>Фронтальні плани, монтаж у біт. Даня пише мамі довгі повідомлення й стирає. Нарешті надсилає:</p>
+      <ul class="chat">
+        <li class="me">мам це був корпоратив</li>
+        <li><small>МАМА</small>О третій ночі?</li>
+        <li class="me">британський</li>
+        <li><small>МАМА</small>Синку, я не сварюсь. Я чекаю відео. До п'ятниці.</li>
+      </ul>
+      <p class="month">До ювілею: 6 днів</p>
+      <ul class="loop">
+        <li><b>Шафа.</b> Даня дивиться на кофр із камерою. Не бере.</li>
+        <li><b>Кухня, 19:00.</b> Джес: «Morning.» Даня: «Morning.» Джес: «Corporate party?» (хтось уже переслав і їй). Даня закриває обличчя руками.</li>
+        <li><b>Двері Роми.</b> Бас б'є в обличчя.</li>
+        <li><b>9:16.</b> «З завтра». Чернетки (91).</li>
+      </ul>
+      <p class="month">5 днів</p>
+      <ul class="loop">
+        <li><b>Сімейний чат.</b> Тамара створила нову групу: «Рятуємо Даню 🙏». Мама вийшла з неї. Тамара додала знову.</li>
+        <li><b>Двері Роми.</b> Бас.</li>
+        <li><b>9:16.</b> Чернетки (92). Мама: 4 голосові, по шість хвилин.</li>
+      </ul>
+    </div>
+
+    <div class="scene"><p class="slug"><i>9</i>ІНТ. КВАРТИРА РОМИ, БАЛКОН — НІЧ</p>
+      <p class="chap">Тема 9. Чоловічі розмови</p>
+      <p>Рома й Даня на тісному балконі, обидва дивляться перед собою, не одне на одного. Статичний план, довгий.</p>
+      <p class="chr">РОМА</p><p class="dlg">Скажи мамі, що це був фільм. Ти актор.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Вона вчителька фізики. Вона не повірить у фільм.</p>
+      <p class="chr">РОМА</p><p class="dlg">Тоді скажи, що це був я.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Ти лисий.</p>
+      <p class="chr">РОМА</p><p class="dlg">Я був у шапці.</p>
+      <p>Пауза. Рома показує телефон: папка TRACKS, idea_1 … idea_412.</p>
+      <p class="chr">РОМА</p><p class="dlg">Знаєш, чим ми схожі? В мене чотириста дванадцять демок. У тебе дев'яносто дві чернетки. Ми обидва знімаємо трейлери до життя, яке ніхто не побачить.</p>
+      <p>Даня повертає голову. Це найрозумніше, що Рома казав за все життя. Рома, здається, теж це розуміє і лякається.</p>
+      <p class="chr">РОМА</p><p class="dlg">Ладно. Пішли, там Олег на столі танцює.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>10</i>ІНТ. КВАРТИРА РОМИ, ВАННА — НІЧ</p>
+      <p class="chap">Тема 10. Повторення пройденого</p>
+      <p>ДІВЧИНА З БЛИСКІТКАМИ на пральній машині. Даня між її колін, поцілунок. Кадр розмитий по краях, у фокусі лише губи й блискітки.</p>
+      <p class="chr">ДІВЧИНА</p><p class="par">(між поцілунками)</p><p class="dlg">Ти той, з тітчиного відео?</p>
+      <p>Даня завмирає.</p>
+      <p class="chr">ДІВЧИНА</p><p class="dlg">Моя мама теж з Житомира. Вона мені скинула. Підписала «не будь як він».</p>
+      <p>Гупання в двері: «Там хтось живий?!». Дівчина вимикає світло. Клац. ТЕМРЯВА.</p>
+      <p class="cut">СКЛЕЙКА НА:</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>11</i>ІНТ. КІМНАТА ДАНІ — ДЕНЬ</p>
+      <p class="chap">Тема 11. Економіка</p>
+      <p>Стукіт у двері. ВЛАСНИК з-за дверей (англ.): «Friday. Or you're out.» Кроки йдуть.</p>
+      <p>Даня знімає кофр. Об'єктив, найкращий. Ремінець з «ДАНЯ» перевертає написом донизу, не дивлячись.</p>
+      <p>Застосунок оголошень: «Lens, perfect condition — £180». Опубліковано.</p>
+      <p>Одразу ж повідомлення:</p>
+      <ul class="chat">
+        <li><small>ТІТКА ТАМАРА</small>Данюша, мама не спить третю ніч. Я не лізу. Просто кажу.</li>
+        <li><small>ТІТКА ТАМАРА</small>Я тобі не тітка Тамара, я тобі друг.</li>
+        <li><small>ТІТКА ТАМАРА</small>Ну і тітка теж.</li>
+      </ul>
+    </div>
+
+    <div class="scene"><p class="slug"><i>12</i>ІНТ. ПІД'ЇЗД — ВЕЧІР</p>
+      <p class="chap">Тема 12. Ринок праці</p>
+      <p>КІРАН (19), з мікрофоном-петличкою на худі, чіпляє об'єктив і для перевірки наводить на Даню. ЧЕРЕЗ ЙОГО ВИДОШУКАЧ: Даня різкий, сірий, з синцями під очима.</p>
+      <p class="chr">КІРАН</p><p class="par">(англ.)</p><p class="dlg">You look kinda familiar. Are you… the "I'm not lonely" guy?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ., після паузи)</p><p class="dlg">No.</p>
+      <p class="chr">КІРАН</p><p class="par">(англ., відраховуючи гроші)</p><p class="dlg">It's a good clip, bro. Honest. I'm starting a channel tomorrow. Day one.</p>
+      <p>Він іде. Сходами спускається Джес, на зміну. Дивиться на гроші, на порожній кофр.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Rent?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Rent.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">And the camera?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Still have the camera.</p>
+      <p>Вона киває, ніби це важлива відповідь.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>13</i>ІНТ. КВАРТИРА РОМИ, ВАННА — НІЧ</p>
+      <p class="chap">Тема 13. Батьківські збори</p>
+      <p>Туса за дверима. Відеодзвінок: МАМА. Даня закриває камеру пальцем. На екрані у мами за плечем видно Тамару, яка намагається потрапити в кадр.</p>
+      <p class="chr">МАМА</p><p class="dlg">Синку, я не про відео. Я просто… ти там їси?</p>
+      <p class="chr">ТАМАРА</p><p class="par">(з-за плеча)</p><p class="dlg">Спитай, хто та дівка!</p>
+      <p class="chr">МАМА</p><p class="dlg">Тома, вийди.</p>
+      <p>Тамара виходить. Повертається. Мама дивиться на неї. Тамара виходить остаточно.</p>
+      <p class="chr">МАМА</p><p class="dlg">Мені неважливо, що там у Томи в телефоні. Мені важливо, що ти мені не дзвониш. Ти ж мені навіть не брешеш, Даню. Ти просто зникаєш.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Мам, я…</p>
+      <p>Хтось гупає у двері. Він скидає дзвінок. Це перше, що в пілоті не смішно.</p>
+      <p>Дзеркало. Його власне обличчя починає розмиватися по краях, як обличчя дівчат.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>14</i>НАТ. СХОДИНКИ БІЛЯ ПІД'ЇЗДУ — 05:20</p>
+      <p class="chap">Тема 14. Медицина</p>
+      <p>Даня на сходинках, без куртки, тремтить. Джес повертається зі зміни. Сідає поруч, наливає чай із термоса в кришку.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Tonight we had a guy. Twenty-two. Same shirt as you.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Is he okay?</p>
+      <p>Джес довго не відповідає. Ми так і не дізнаємося.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">I'd rather see you here. On the steps. Being boring.</p>
+      <p>Вона відмикає двері, тримає їх відчиненими. Даня встає і заходить.</p>
+    </div>
+  </div>
+
+  <div class="part" id="act3">
+    <h2>Частина 3. Ювілей</h2>
+
+    <div class="scene"><p class="slug"><i>15</i>ІНТ. КІМНАТА ДАНІ — 05:47</p>
+      <p class="chap">Тема 15. Самоаналіз</p>
+      <p>9:16: «Так. Все. З завтра…» Він зупиняє запис посеред речення. Відкриває чернетки. Сітка однакових облич: 96.</p>
+      <p>Поруч, в іншій вкладці, сторіз Лізи: «Мені не самотньо!». Він ставить їх поруч на екрані. Там, де він сміється для всіх, і там, де він бреше собі. Обидва — він.</p>
+      <p>Тиша. Він тисне «Вибрати все». «Видалити 96 чернеток?» Палець зависає. Він не видаляє. Закриває.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>16</i>ІНТ. КІМНАТА ДАНІ — 06:10</p>
+      <p class="chap">Тема 16. Домашнє завдання</p>
+      <p>Кофр. Старий китовий об'єктив. Батарея сіла. Зарядка блимає червоним: «тік».</p>
+      <p>Даня сідає на підлогу. Мама: 7 голосових. Він вмикає перше. Статичний план на Даню, ми чуємо тільки маму.</p>
+      <p class="chr">МАМА (ГОЛОСОВЕ)</p><p class="dlg">…А Тома каже, що в тебе там дівчина гарна. Я подивилась. Гарна. Ти там тільки чемно, чуєш? І не… ну ти зрозумів. Я фізику викладаю, а не це. Ой. Все. Цілую.</p>
+      <p>Даня сміється вголос, один у кімнаті. Тік.</p>
+      <p class="chr">МАМА (ГОЛОСОВЕ)</p><p class="dlg">Знайшла твоє перше відео, де ти мене на кухні знімаєш. Тобі там десять. Ти кажеш: «Мам, не дивись у камеру». А я дивлюсь. Досі дивлюсь.</p>
+      <p class="chr">МАМА (ОСТАННЄ ГОЛОСОВЕ)</p><p class="dlg">Даню. Якщо тобі там погано, просто подзвони. Не треба нічого показувати. Я ж тебе і так бачу. Навіть у Томиному телефоні.</p>
+      <p>Індикатор зарядки стає зеленим.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>17</i>ІНТ. КІМНАТА ДАНІ, БІЛЯ ВІКНА — ДЕНЬ</p>
+      <p class="chap">Тема 17. Лондон</p>
+      <p>Даня протирає рукавом брудне скло. Камера на стопці книжок.</p>
+      <p class="fmt">4:3, кадр його камери.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(в камеру)</p><p class="dlg">Мам. З днем народження. Те відео в Томи — це правда. Я не був на корпоративі. Я був на тусі. Я там часто. Занадто часто. Але сьогодні я покажу тобі не тусу.</p>
+      <p>Він повертає камеру до вікна. <b>КАДР РОЗКРИВАЄТЬСЯ</b> на весь екран: двір, білизна, голуби, хлопчик на самокаті, різкий, махає в об'єктив. Даня махає у відповідь.</p>
+      <p>Короткий теплий монтаж: вулиця, червоний автобус, калюжа з небом, старий годує голубів.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>18</i>ІНТ. КІМНАТА ДАНІ — ВЕЧІР</p>
+      <p class="chap">Тема 18. Відмова</p>
+      <ul class="chat">
+        <li><small>ЖТ у ЛДН 🇺🇦🇬🇧 · РОМА</small>П'ЯТНИЦЯ. правило номер один в силі 🫡</li>
+        <li class="me">сьогодні ні</li>
+        <li class="me">мамі монтую</li>
+        <li><small>РОМА</small>ок</li>
+        <li><small>РОМА</small>тоді я теж сьогодні ні</li>
+        <li><small>РОМА</small>жартую. але трек доробляю. чесно</li>
+      </ul>
+      <p>Окремо, від Лізи:</p>
+      <ul class="chat">
+        <li><small>LIZA.IDK</small>вибач за сторіз. я не знала про тітку тамару. ніхто не знав про тітку тамару</li>
+        <li class="me">все ок. можна я використаю твоє відео?</li>
+        <li><small>LIZA.IDK</small>для чого?</li>
+        <li class="me">для правди</li>
+        <li><small>LIZA.IDK</small>крінж. бери 💛</li>
+      </ul>
+    </div>
+
+    <div class="scene"><p class="slug"><i>19</i>ПЕРЕХРЕСНИЙ МОНТАЖ — НІЧ</p>
+      <p class="chap">Тема 19. Звітний концерт</p>
+      <p><b>А. КІМНАТА ДАНІ.</b> Таймлайн. Першим кадром він ставить сторіз Лізи: «Мені не самотньо!». Потім стоп-кадр. Потім вікно, двір, хлопчик. Під усе — мамине «А я дивлюсь». Експорт. Він створює канал. Назва: «Сьогодні ні».</p>
+      <p><b>Б. КВАРТИРА РОМИ.</b> Рома вимикає плейлист і ставить idea_412. Гості танцюють. Трек обривається посередині. Тиша. Хтось кричить: «Далі!». Рома всміхається і відкриває проєкт.</p>
+      <p><b>В. КОРИДОР.</b> Джес у формі. «Morning.» — «Morning.» — «Not tonight?» — «Not tonight. Can I?» Він знімає її. Вона різка, спокійна, дивиться в об'єктив.</p>
+      <p><b>Г. КУХНЯ МАМИ, ЖИТОМИР.</b> Стіл після ювілею, свічка «50». Статичний фронтальний план, як у першій сцені: мама й Тамара, обидві в окулярах, дивляться в один телефон. Ми не бачимо відео, лише їхні обличчя. Мама плаче. Тамара плаче голосніше.</p>
+      <p class="chr">ТАМАРА</p><p class="par">(витираючи очі)</p><p class="dlg">А я казала. Я ж казала, що він хороший.</p>
+      <p class="chr">МАМА</p><p class="dlg">Ти казала «без дівок».</p>
+      <p class="chr">ТАМАРА</p><p class="dlg">Одне одному не заважає.</p>
+      <p class="cut">РІЗКА СКЛЕЙКА НА ЧОРНЕ.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>20</i>ІНТ. КІМНАТА ДАНІ — 05:47, СУБОТА</p>
+      <p class="chap">Тема 20. Підсумки</p>
+      <p class="fmt">Повний кадр.</p>
+      <p>Даня спить спокійно. Камера на столі, не в шафі. Телефон спалахує:</p>
+      <ul class="chat">
+        <li><small>СЬОГОДНІ НІ · ДЕНЬ 1 · 3 перегляди</small>Мама: Гарно. Ще.</li>
+        <li><small>СЬОГОДНІ НІ · ДЕНЬ 1</small>Роман: 🔥 бро</li>
+        <li><small>СЬОГОДНІ НІ · ДЕНЬ 1</small>Тамара Петрівна: А хто ця дівчина на початку? Гарна. Галю, ти бачила?</li>
+      </ul>
+      <p>Даня не прокидається. Екран гасне сам.</p>
+      <p class="card">СЬОГОДНІ НІ</p>
+      <p class="card">Наступна серія: «Тема 21. Хто така Аня»</p>
+      <p class="cut">КІНЕЦЬ ПІЛОТУ.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band notes" id="notes"><div class="wrap">
+  <h2>Як знімати</h2>
+  <p class="sub">Локації ті самі, що у версіях 1 і 2: дві квартири, під'їзд, двір. Плюс одна кухня в Житомирі (або будь-яка стара кухня).</p>
+
+  <h3>Що змінюється порівняно з версією 2</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Що</th><th>Версія 2</th><th>Версія 3</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Що">Жанр</td><td data-l="Версія 2">Драма з тихим гумором</td><td data-l="Версія 3">Дремеді: смішно до останньої репліки, потім боляче</td></tr>
+      <tr><td data-l="Що">Криза</td><td data-l="Версія 2">Внутрішня: чернетки, жаль</td><td data-l="Версія 3">Публічна: сторіз у сімейному чаті</td></tr>
+      <tr><td data-l="Що">Мама</td><td data-l="Версія 2">Голос до передостанньої сцени</td><td data-l="Версія 3">З першої сцени, разом із Тамарою</td></tr>
+      <tr><td data-l="Що">Камера</td><td data-l="Версія 2">Формати кадру</td><td data-l="Версія 3">Статика вдень, рух уночі, плюс розкриття кадру</td></tr>
+      <tr><td data-l="Що">Розмова про секс</td><td data-l="Версія 2">Майже немає</td><td data-l="Версія 3">Прямо: згода, контрацепція, наслідки</td></tr>
+      <tr><td data-l="Що">Фінал</td><td data-l="Версія 2">Мамин коментар</td><td data-l="Версія 3">Мамин коментар і питання тітки</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid" style="margin-top:40px">
+    <div><h3>Гумор</h3><ul>
+      <li><b>Ніхто не жартує навмисно.</b> Актори грають серйозно, як у драмі. Смішно стає від паузи, від невлучного слова, від Тамари, яка повертається в кадр.</li>
+      <li><b>Паузи довші, ніж хочеться.</b> Не різати на монтажі ніяковість: вона і є жарт.</li>
+      <li><b>Титри-теми</b> червоним шрифтом на чорному або поверх першого кадру сцени, 2 секунди.</li>
+    </ul></div>
+    <div><h3>Відвертість</h3><ul>
+      <li><b>Говоримо прямо, показуємо мало.</b> Розмова про згоду й контрацепцію (сц. 4, 6) — повноцінні сцени, а не мораль. Після них — клац і склейка, як у версіях 1–2.</li>
+      <li><b>Кайф</b> лише натяком: рукостискання, двері ванної, звук під водою. Ніяких деталей.</li>
+      <li><b>16+.</b> Усім акторам 18+, на знімальному майданчику тільки потрібні люди в сценах близькості.</li>
+    </ul></div>
+    <div><h3>Музика</h3><ul>
+      <li><b>Своя пісня-заставка</b> від знайомого молодого гурту, з дозволом. Звучить на титрі «Сьогодні ні» в першій сцені й на фіналі.</li>
+      <li><b>Трек idea_412</b> Роми, оригінальний, обривається посеред фрази.</li>
+      <li><b>«Тік» зарядки</b> в сцені 16 як метроном фіналу.</li>
+    </ul></div>
+    <div><h3>План зйомки</h3><ul>
+      <li><b>Кухня мами</b>: два короткі фронтальні плани (сц. 1 і 19Г) за один вечір. Дві актриси 50+. Ідеально, якщо це справжні сестри або подруги.</li>
+      <li><b>Сторіз Лізи</b> зняти на справжній телефон на тусі, вертикально. Це той самий кадр, що потім іде в сімейний чат і в фінальне відео.</li>
+      <li><b>Інтерфейси</b> чатів і каналу — макети в монтажі, без справжніх логотипів.</li>
+      <li>Усього <b>6 знімальних днів</b> плюс вечір на кухні мами.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<footer><b><a href="../" style="color:inherit">Сьогодні ні</a></b><span>Пілот вебсеріалу · сценарій, версія 3 · дремеді</span></footer>
+
+<script>
+{
+  const svg = document.getElementById('city');
+  let s = 20261208;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const NS = 'http://www.w3.org/2000/svg';
+  let h = '';
+  h += '<defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ea2c4" stop-opacity="0"/><stop offset="1" stop-color="#8ea2c4" stop-opacity=".35"/></linearGradient></defs>';
+  h += '<rect x="0" y="380" width="1200" height="220" fill="url(#glow)"/>';
+  for (let i = 0; i < 60; i++) h += `<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*260).toFixed(0)}" r="${(r()*1.2+.3).toFixed(1)}" fill="#cfd8ec" opacity="${(r()*.5+.2).toFixed(2)}"/>`;
+  const layer = (base, minH, maxH, fill, lit, winOp) => {
+    let x = -20, out = '';
+    while (x < 1220) {
+      const w = 40 + r() * 90, bh = minH + r() * (maxH - minH), y = base - bh;
+      out += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${(bh + 200).toFixed(0)}" fill="${fill}"/>`;
+      if (r() < .25) out += `<rect x="${(x + w*.3).toFixed(0)}" y="${(y - 18).toFixed(0)}" width="${(w*.12).toFixed(0)}" height="18" fill="${fill}"/>`;
+      if (lit) for (let wy = y + 12; wy < base - 10; wy += 18) for (let wx = x + 8; wx < x + w - 10; wx += 14) {
+        if (r() < lit) out += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="6" height="8" fill="${r() < .85 ? '#f2d9a0' : '#9fc4ff'}" opacity="${winOp}"/>`;
+      }
+      x += w + r() * 6;
+    }
+    return out;
+  };
+  h += layer(470, 60, 200, '#1a2442', 0, 0);
+  h += layer(520, 60, 190, '#121a31', .07, .55);
+  h += layer(565, 50, 150, '#0a0f1e', .1, .9);
+  h += '<rect x="0" y="560" width="1200" height="40" fill="#070a14"/>';
+  h += '<rect x="0" y="570" width="1200" height="2" fill="#2a3557"/>';
+  h += '<g class="bus"><g transform="translate(0,468)">'
+     + '<ellipse cx="90" cy="100" rx="96" ry="6" fill="#000" opacity=".5"/>'
+     + '<rect x="0" y="0" width="180" height="96" rx="10" fill="#e0302a"/>'
+     + '<rect x="0" y="46" width="180" height="4" fill="#a81f1b"/>'
+     + '<rect x="0" y="0" width="180" height="10" rx="8" fill="#ff5a4f" opacity=".5"/>'
+     + [0,1,2,3,4].map(i => `<rect x="${12 + i*33}" y="14" width="26" height="24" rx="3" fill="#f6dfa6"/>`).join('')
+     + [0,1,2,3].map(i => `<rect x="${12 + i*33}" y="56" width="26" height="22" rx="3" fill="#f6dfa6" opacity=".9"/>`).join('')
+     + '<rect x="146" y="56" width="22" height="34" rx="2" fill="#3a1010"/>'
+     + '<rect x="160" y="18" width="16" height="10" fill="#111"/><text x="168" y="26" font-size="8" fill="#ffb347" text-anchor="middle" font-family="monospace">N29</text>'
+     + '<circle cx="38" cy="96" r="11" fill="#111"/><circle cx="142" cy="96" r="11" fill="#111"/>'
+     + '<circle cx="38" cy="96" r="4" fill="#555"/><circle cx="142" cy="96" r="4" fill="#555"/>'
+     + '<rect x="176" y="70" width="6" height="8" fill="#fff6cc"/>'
+     + '</g></g>';
+  svg.innerHTML = h;
+
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) links.forEach((a, i) => a.classList.toggle('on', secs[i] === e.target));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(x => x && spy.observe(x));
+
+  new MutationObserver(() => {
+    for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+      let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+      c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+    }
+  }).observe(document, { childList: true, subtree: true });
+  for (const c of document.querySelectorAll('.stack td')) {
+    let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+  }
+}
+</script>
+</body>
+</html>
