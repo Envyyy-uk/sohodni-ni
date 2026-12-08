@@ -515,7 +515,7 @@ footer b{font-family:Unbounded,sans-serif;color:var(--ink)}
      + '</g></g>';
   svg.innerHTML = h;
 
-  const links = [...document.querySelectorAll('nav a')];
+  const links = [...document.querySelectorAll('nav a[href^="#"]')];
   const secs = links.map(a => document.querySelector(a.getAttribute('href')));
   const spy = new IntersectionObserver(es => {
     es.forEach(e => {
