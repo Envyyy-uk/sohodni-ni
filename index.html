@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сьогодні ні — сценарій пілоту</title>
+<meta name="description" content="Сценарій пілоту вебсеріалу «Сьогодні ні»: дві версії.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1222;--ink:#e9ecf3;--mute:#9aa6bf;--red:#e0302a;--line:#232b44;--panel:#131a2e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;background:radial-gradient(120% 80% at 50% 0%,#18213d 0%,var(--bg) 60%);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;padding:48px 20px}
+.wrap{max-width:860px;margin:0 auto;width:100%}
+.kicker{color:var(--red);font:600 13px Manrope;letter-spacing:.18em;text-transform:uppercase;margin:0 0 10px}
+h1{font:700 clamp(40px,8vw,76px)/1 Unbounded,sans-serif;margin:0 0 14px;letter-spacing:-.02em}
+.lead{color:var(--mute);max-width:560px;margin:0 0 40px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+a.card{display:block;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:26px 24px;transition:border-color .2s,transform .2s}
+a.card:hover,a.card:focus-visible{border-color:var(--red);transform:translateY(-2px);outline:none}
+.tag{font:600 12px Manrope;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+.card h2{font:700 22px/1.2 Unbounded,sans-serif;margin:8px 0 10px}
+.card p{color:var(--mute);margin:0 0 16px;font-size:15px}
+.go{font-weight:600}
+footer{margin-top:44px;color:var(--mute);font-size:13px}
+@media (prefers-reduced-motion:reduce){a.card{transition:none}a.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="kicker">Пілот вебсеріалу · сценарій</p>
+  <h1>Сьогодні ні</h1>
+  <p class="lead">Молодий українець у нічному Лондоні: вечірки, дівчата, ранковий жаль — і спроба нарешті почати знімати своє. Дві версії сценарію, читай будь-яку.</p>
+  <div class="grid">
+    <a class="card" href="v1/">
+      <span class="tag">Версія 1</span>
+      <h2>Один тиждень</h2>
+      <p>Одна квартира, один тиждень, 26 сцен. Тихий реалізм: від п'ятничної вечірки до зламу і першого відео.</p>
+      <span class="go">Читати →</span>
+    </a>
+    <a class="card" href="v2/">
+      <span class="tag">Версія 2</span>
+      <h2>День народження мами</h2>
+      <p>Три акти, 25 сцен. Дедлайн до маминого 50-річчя, непрослухані голосові, формати кадру, що розкриваються у фіналі.</p>
+      <span class="go">Читати →</span>
+    </a>
+  </div>
+  <footer>Сьогодні ні · чернетки сценарію, 2026</footer>
+</main>
+</body>
+</html>

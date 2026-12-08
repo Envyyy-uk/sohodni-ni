@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Сьогодні ні</title>
+<meta name="claude:search" content="Сайт сценарію пілоту вебсеріалу «Сьогодні ні» про молодого хлопця в Лондоні, що за один тиждень вечірок, дівчат і ранкового жалю вирішує змінитися. Нічна ілюстрація міста з червоним нічним автобусом, логлайн, персонажі, сценарій по сценах машинописним шрифтом і поради, як зняти його дешево вдома.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Unbounded:wght@500;700&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, hushed: a film's own page, quiet and nocturnal
+   IDEA a screenplay printed for a night shoot: title card over the city, then typed pages
+   PICTURE full-bleed London rooftops at 05:47, lit windows, a red night bus crossing
+   COLOUR night ink #0d1222, dawn haze #8ea2c4, paper #eef0f5, bus red #e0302a as the one accent
+   TYPE Unbounded for the title, Courier Prime for the script, Manrope for notes
+   LAYOUT scene fills first screen, title in the sky's quiet corner; script below in one calm column */
+:root{color-scheme:dark;--bg:#0d1222;--deep:#080b16;--ink:#e9ecf3;--mute:#9aa6bf;--haze:#8ea2c4;--red:#e0302a;--line:#232b44;--panel:#131a2e}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.hero{position:relative;min-height:min(92svh,860px);display:grid;align-content:start;overflow:hidden;background:linear-gradient(#070a14 0%,#111933 55%,#2a3557 82%,#4a5878 100%)}
+.hero svg{position:absolute;inset:0;width:100%;height:100%}
+.htext{position:relative;z-index:2;padding:clamp(40px,8vh,96px) max(5vw,16px) 0;max-width:760px}
+.time{font:700 15px "Courier Prime",monospace;color:var(--haze);margin:0 0 14px}
+h1{font:700 clamp(44px,9vw,104px)/1 Unbounded,sans-serif;letter-spacing:-.03em;margin:0;text-wrap:balance}
+.log{font-size:clamp(16px,1.7vw,19px);line-height:1.55;color:#d6dcea;max-width:34em;margin:20px 0 0}
+.meta{margin:18px 0 0;color:var(--mute);font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;overflow-x:auto;padding:10px max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;font-size:14px;color:var(--mute);padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center}
+nav a:hover,nav a:focus-visible{color:var(--ink);background:var(--panel);outline:none}
+nav a.on{color:#fff;background:var(--red)}
+.band{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h2{font:700 clamp(28px,4vw,40px)/1.05 Unbounded,sans-serif;letter-spacing:-.02em;margin:0 0 10px}
+.sub{color:var(--mute);margin:0 0 32px;max-width:40em}
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cast div{background:var(--bg);padding:22px}
+.cast b{display:block;font:700 17px "Courier Prime",monospace;margin-bottom:6px}
+.cast b span{color:var(--mute);font-weight:400}
+.cast p{margin:0;color:#c9d0df;font-size:15px}
+.script{background:#eef0f5;color:#14182a}
+.script h2{color:#0d1222}
+.script .sub{color:#56607a}
+.page{max-width:720px;margin:0 auto;font:17px/1.6 "Courier Prime",monospace}
+.part{border-top:2px solid #0d1222;padding-top:28px;margin-top:56px}
+.part:first-of-type{margin-top:0}
+.scene{margin:0 0 40px}
+.slug{font-weight:700;margin:0 0 12px;display:flex;gap:14px}
+.slug i{font-style:normal;color:var(--red);min-width:2ch}
+.page p{margin:0 0 12px}
+.chr{margin:18px 0 0 !important;padding-left:38%;font-weight:700}
+.dlg{padding:0 12% 0 20%}
+.par{padding-left:30%;color:#56607a;font-style:italic;margin:0 !important}
+.card{text-align:center;font-weight:700;letter-spacing:.04em;margin:22px 0 !important}
+.title{font:700 13px Manrope,sans-serif;color:#56607a;margin:0 0 6px !important}
+.loop{list-style:none;padding:0;margin:0 0 16px;border-left:3px solid var(--red)}
+.loop li{padding:4px 0 4px 18px}
+.loop b{font-weight:700}
+.month{display:inline-block;background:#0d1222;color:#eef0f5;padding:2px 10px;margin:14px 0 8px}
+.fmt{font-style:italic;color:#b3261e;font-size:15px;margin:0 0 10px !important}
+.cut{text-align:right;margin:8px 0 28px !important;color:#56607a}
+.notes .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px 48px}
+.notes h3{font:700 18px Unbounded,sans-serif;margin:0 0 12px}
+.notes ul{margin:0;padding-left:18px;color:#c9d0df}
+.notes li{margin-bottom:10px}
+.notes li b{color:var(--ink)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:600}
+td:nth-child(2){white-space:nowrap;font-family:"Courier Prime",monospace}
+footer{padding:40px max(5vw,16px);border-top:1px solid var(--line);color:var(--mute);font-size:14px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer b{font-family:Unbounded,sans-serif;color:var(--ink)}
+@keyframes drive{from{transform:translateX(-360px)}to{transform:translateX(1560px)}}
+.bus{animation:drive 38s linear infinite}
+@media(prefers-reduced-motion:reduce){.bus{animation:none;transform:translateX(780px)}html{scroll-behavior:auto}}
+@media(max-width:600px){.page{font-size:15px}.chr{padding-left:22%}.dlg{padding:0 0 0 10%}.par{padding-left:16%}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l) ": ";color:var(--mute)}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg id="city" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+  <div class="htext">
+    <p class="time">05:47 · Лондон</p>
+    <h1>Сьогодні ні</h1>
+    <p class="log">Даня три місяці живе в Лондоні й так і не почав жити: щоп'ятниці вечірка в Роми, щоночі нова дівчина, щоранку відео собі «з завтра». За один тиждень він дізнається, скільки цих «завтра» вже назбиралося, і вперше каже «сьогодні ні».</p>
+    <p class="meta">Пілот вебсеріалу · 22–25 хвилин · один тиждень · знімається у двох квартирах</p>
+  </div>
+</header>
+
+<nav><div class="scroll">
+  <a href="#cast">Персонажі</a><a href="#part1">П'ятниця</a><a href="#part2">Тиждень</a><a href="#part3">Злам</a><a href="#notes">Як зняти дешево</a><a href="../v2/">Версія 2 →</a>
+</div></nav>
+
+<section class="band" id="cast"><div class="wrap">
+  <h2>Персонажі</h2>
+  <p class="sub">Тихий реалізм із гарячими ночами. Ніч гучна, кольорова, розмита. Ранок сірий, тихий, різкий.</p>
+  <div class="cast">
+    <div><b>ДАНЯ <span>22</span></b><p>Приїхав із Житомира три місяці тому. Вдома знімав весілля на стару камеру, мріяв про кіно. Камера лежить у шафі. Тихий, добрий, соромиться себе. Уночі стає гучнішим і сміливішим із дівчатами.</p></div>
+    <div><b>РОМА <span>27</span></b><p>Земляк, у Лондоні п'ятий рік, працює на будові. Щоп'ятниці (і не тільки) влаштовує вечірки у своїй квартирі. Колись приїхав писати треки. Щедрий, веселий, самотній. Не злодій.</p></div>
+    <div><b>ДЖЕС <span>24</span></b><p>Сусідка по квартирі, британка, медсестра на нічних змінах. Він іде гуляти — вона на зміну; він повертається — вона теж. Їхні короткі зустрічі на кухні — друга лінія пілоту. Завжди в чіткому фокусі.</p></div>
+    <div><b>ЛІЗА <span>23</span></b><p>Дівчина з п'ятничної вечірки. Весела, смілива, лишає записку з номером. Даня потім не може згадати її обличчя.</p></div>
+    <div><b>ДІВЧИНА З БЛИСКІТКАМИ</b><p>Друга ніч тижня. Без імені. Від неї в пам'яті лише блискітки.</p></div>
+    <div><b>МАМА</b><p>Тільки голос і відеодзвінки з телефону.</p></div>
+    <div><b>ПОКУПЕЦЬ</b><p>Хлопець, який приходить до під'їзду купити в Дані об'єктив.</p></div>
+    <div><b>ГОСТІ ВЕЧІРОК</b><p>Друзі знімальної групи, 6–10 людей.</p></div>
+  </div>
+</div></section>
+
+<section class="band script"><div class="page">
+  <h2>Сценарій</h2>
+  <p class="sub">26 сцен, один тиждень: від п'ятниці до п'ятниці.</p>
+
+  <div class="part" id="part1">
+    <h2>Частина 1. П'ятниця</h2>
+
+    <div class="scene"><p class="slug"><i>1</i>ІНТ. КІМНАТА ДАНІ — СВІТАНОК</p>
+      <p>Темрява. Звук: чайки, гул холодильника, далека сирена.</p>
+      <p>Спалахує екран телефону. Фронтальна камера. Обличчя ДАНІ (22) у синьому світлі: червоні очі, блискітки на щоці, слід помади біля вуха. Годинник у кутку — 05:47.</p>
+      <p>Він довго дивиться в камеру. Намагається всміхнутися.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Все. З завтра. Чесно.</p>
+      <p>Стоп. Екран гасне. ЧОРНИЙ.</p>
+      <p class="card">СЬОГОДНІ НІ</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>2</i>ІНТ. КІМНАТА ДАНІ — ДЕНЬ</p>
+      <p class="title">ТИТР: П'ятниця</p>
+      <p>Денне світло крізь штори. 14:10. Даня сидить на ліжку з ноутбуком. Кімната маленька: ліжко, стіл, шафа, вікно у двір.</p>
+      <p>На екрані ноутбука — відео з його старої камери. ТРИ МІСЯЦІ ТОМУ (інше зображення: тепле, чисте). Вулиця, автобус, сонце. Даня в кадрі, свіжий, усміхнений:</p>
+      <p class="chr">ДАНЯ (НА ЕКРАНІ)</p><p class="dlg">Мам, я доїхав. Тут усе інше. Навіть повітря інше. Перший день. Я буду знімати кожен день, обіцяю.</p>
+      <p>Даня закриває ноутбук. Над столом стікер: «РЕЗЮМЕ → СТУДІЇ → ЗНІМАТИ КОЖЕН ДЕНЬ». Куточок стікера відклеївся.</p>
+      <p>Телефон. Три повідомлення одне під одним:</p>
+      <ul class="loop">
+        <li>МАМА: 2 пропущені виклики</li>
+        <li>LANDLORD: Rent is two weeks late. Please sort it by Friday.</li>
+        <li>РОМА: Сьогодні в мене. Без варіантів. 22:00</li>
+      </ul>
+      <p>Даня відповідає тільки Ромі: «буду».</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>3</i>ІНТ. СПІЛЬНА КУХНЯ — ВЕЧІР</p>
+      <p>Тісна кухня орендованої квартири. ДЖЕС (24) у медичній формі складає їжу в контейнер. Даня в чистій сорочці наливає собі в склянку щось міцне «на доріжку».</p>
+      <p>Вони обходять одне одного, як люди, що живуть разом, але не знайомі.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Going out again?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Just one drink.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Me too. Just one shift.</p>
+      <p>Вона всміхається. Він не одразу розуміє жарт. Потім теж усміхається.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">You know you're the only person I know who says "good morning" at seven in the evening?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">What?</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Every day. You come home, I come home. You say "morning". It's sweet. A bit sad. But sweet.</p>
+      <p>Вона закриває контейнер, бере куртку.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Have a good night, Danya.</p>
+      <p>Даня трохи здивований, що вона знає його ім'я. Двері зачиняються. Він допиває склянку одним ковтком.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>4</i>ІНТ. КВАРТИРА РОМИ — НІЧ</p>
+      <p>Вітальня, перетворена на клуб: LED-стрічки червоно-фіолетові, вимкнене верхнє світло, колонка, 8–10 людей, дим від вейпів. РОМА (27) за ноутбуком грає музику, побачивши Даню — кидає все й обіймає його.</p>
+      <p class="chr">РОМА</p><p class="dlg">Нарешті! Я думав, ти в монастир пішов.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Я на годинку. Мені в понеділок резюме…</p>
+      <p class="chr">РОМА</p><p class="par">(перебиває)</p><p class="dlg">Понеділок у понеділок. А сьогодні п'ятниця. Ти знаєш, що в Лондоні п'ятниця триває до вівторка?</p>
+      <p>Рома тисне йому руку. Рукостискання трохи довше, ніж треба. У долоні Дані щось лишається. Даня дивиться на долоню. Рома підморгує.</p>
+      <p>КРУПНО: двері ванної. Зачинені. Ми лишаємось ззовні. Пауза. Шум води.</p>
+      <p>Даня виходить. Звук змінюється: музика стає ширшою, теплішою, ніби під водою. Світло від LED-стрічок розтягується в смуги.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>5</i>ІНТ. КВАРТИРА РОМИ, ВІТАЛЬНЯ — ПІЗНІШЕ</p>
+      <p>ЛІЗА (23) танцює поруч. Вона в фокусі, але кадр тремтить, краї розмиті, світло навколо неї розходиться кругами. Так Даня її бачить.</p>
+      <p>Вони кричать одне одному через музику.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">Ти той, що весілля знімає? Рома розказував.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Знімав. Вдома.</p>
+      <p class="chr">ЛІЗА</p><p class="dlg">А мене знімеш?</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Тільки якщо весілля.</p>
+      <p class="chr">ЛІЗА</p><p class="par">(сміється)</p><p class="dlg">Швидкий. Ти завжди такий швидкий?</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Тільки по п'ятницях.</p>
+      <p>Вона тягне його танцювати. Довгий кадр, ручна камера, обличчя близько. Вона торкається його щоки, на пальцях лишаються блискітки.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>6</i>ІНТ. КВАРТИРА РОМИ, КОРИДОР — НІЧ</p>
+      <p>Вузький коридор, гора курток на вішаку. Ліза притискає Даню до стіни й цілує. Довгий поцілунок. Музика з кімнати глуха, як за водою.</p>
+      <p>Повз проходить Рома з пляшкою, свистить.</p>
+      <p class="chr">РОМА</p><p class="dlg">Таксі на двох викликати?</p>
+      <p class="chr">ЛІЗА</p><p class="par">(не відриваючись від Дані)</p><p class="dlg">Ми пішки.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>7</i>ІНТ. ПІД'ЇЗД БУДИНКУ ДАНІ — НІЧ</p>
+      <p>Сходи. Тьмяне світло на таймері. Вони піднімаються, сміються, шикають одне на одного. Даня впускає ключі, Ліза їх підхоплює, цілує його на сходах. Світло на таймері гасне. Темрява, сміх. Хтось клацає вимикачем — знову світло.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>8</i>ІНТ. КІМНАТА ДАНІ — НІЧ</p>
+      <p>Двері відчиняються ногою. Вони падають на ліжко, не перестаючи цілуватися. Світло тільки від настільної лампи.</p>
+      <p>Ліза стягує з нього сорочку. Він плутається в застібці її топу, вона сміється, допомагає йому. Кадр крупний: руки, плечі, волосся, блискітки на шкірі.</p>
+      <p>Ліза тягнеться через нього до лампи.</p>
+      <p class="chr">ЛІЗА</p><p class="par">(пошепки)</p><p class="dlg">Не дивись так.</p>
+      <p>Клац. ТЕМРЯВА. Дві секунди на чорному — лише дихання і приглушений бас із телефона на підлозі.</p>
+      <p class="cut">СКЛЕЙКА НА:</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>9</i>ІНТ. КІМНАТА ДАНІ — РАНОК</p>
+      <p>Сіре світло. Тиша. Даня один у ліжку, половина ковдри зім'ята. На подушці — її сережка. На кришці ноутбука записка помадою: «Ліза :) +44 7…»</p>
+      <p>Даня дивиться на записку. Намагається згадати її обличчя.</p>
+      <p>ФЛЕШ: уривки ночі — сміх, блискітки, рука на лампі. Обличчя Лізи щоразу розмите, ніби вода на лінзі. Він не може його зібрати.</p>
+      <p>Звук: ключ у вхідних дверях.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>10</i>ІНТ. СПІЛЬНА КУХНЯ — РАНОК</p>
+      <p>Джес повертається зі зміни, втомлена, в куртці поверх форми. Даня в худі п'є воду просто з-під крана.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Morning.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Morning.</p>
+      <p>Пауза. Вона ставить чайник.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Your friend left an hour ago. We met on the stairs. Liza? She said you film weddings.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Used to.</p>
+      <p>Джес дістає дві чашки. Зупиняється. Дивиться на Даню. Одну ставить назад.</p>
+      <p>Вона йде до себе. Даня лишається з водою.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>11</i>ІНТ. КІМНАТА ДАНІ — РАНОК</p>
+      <p>Даня біля вікна. Фронтальна камера.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Окей. Це була п'ятниця. Остання. З понеділка — резюме, камера. З понеділка.</p>
+      <p>Стоп. Зберегти.</p>
+    </div>
+  </div>
+
+  <div class="part" id="part2">
+    <h2>Частина 2. Тиждень</h2>
+
+    <div class="scene"><p class="slug"><i>12</i>МОНТАЖНА ПОСЛІДОВНІСТЬ — «ВИХІДНІ»</p>
+      <p>Ті самі кадри з тих самих точок, по колу. Кожне коло коротше.</p>
+      <p class="month">Субота</p>
+      <ul class="loop">
+        <li><b>14:00.</b> Стеля. Даня розплющує очі.</li>
+        <li><b>15:00.</b> Ноутбук: файл CV_Danylo_final.docx. Курсор блимає. Кришка закривається.</li>
+        <li><b>19:00.</b> Кухня. Джес у формі, з контейнером. «Again?» Даня: «Last one.» Вона тільки піднімає брову.</li>
+        <li><b>23:00.</b> Двері квартири Роми. Удар баса, коли вони відчиняються.</li>
+        <li><b>Ніч.</b> Танці, LED, розмиті обличчя, сміх без звуку.</li>
+        <li><b>07:00.</b> Кухня. Джес повертається. Цього разу вона ставить другу чашку чаю на стіл біля Дані. Він її не помічає, проходить повз. Чай лишається стояти.</li>
+        <li><b>07:10.</b> Фронтальна камера: «З понеділка».</li>
+      </ul>
+      <p class="month">Неділя</p>
+      <ul class="loop">
+        <li>Стеля. Ноутбук не відкривається.</li>
+        <li>Джес: «Again?» Даня мовчки киває.</li>
+        <li>Двері Роми. Бас.</li>
+        <li>Кухня 07:00: друга чашка знову на столі. Даня цього разу бачить її. Не бере.</li>
+        <li>«З понеділка».</li>
+      </ul>
+    </div>
+
+    <div class="scene"><p class="slug"><i>13</i>ІНТ. КВАРТИРА РОМИ, БАЛКОН — НІЧ</p>
+      <p class="title">ТИТР: Понеділок</p>
+      <p>Маленький балкон, три стільці, попільничка з банки. У квартирі тихше: «малий понеділок», п'ятеро людей. Рома й Даня курять. Внизу двір, вогні у вікнах навпроти, розмиті.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Сьогодні понеділок, ти в курсі?</p>
+      <p class="chr">РОМА</p><p class="dlg">У Лондоні нема понеділків. Є п'ятниця і є чекання п'ятниці.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Ти ж казав, що приїхав музику писати.</p>
+      <p>Рома сміється. Дістає телефон, показує Дані папку на екрані: TRACKS — довгий список: idea_1, idea_2, idea_3…</p>
+      <p class="chr">РОМА</p><p class="dlg">Чотириста дванадцять. Чотириста дванадцять початків. Жодного кінця.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Чого не доробиш хоч один?</p>
+      <p class="chr">РОМА</p><p class="dlg">Бо поки не доробив — він може бути геніальним.</p>
+      <p>Пауза. Рома дивиться вниз, у двір.</p>
+      <p class="chr">РОМА</p><p class="dlg">Тут усі в черзі, Дань. Стоять у черзі до свого життя. А поки стоять — тусуються. Щоб не так нудно стояти.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">А якщо черга не рухається?</p>
+      <p>Рома довго дивиться на нього. Потім усміхається своєю звичною усмішкою, ляскає по плечу.</p>
+      <p class="chr">РОМА</p><p class="dlg">Тоді ще по одній.</p>
+      <p>Він іде всередину. Даня лишається сам. Вогні навпроти розпливаються в кола.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>14</i>ІНТ. КВАРТИРА РОМИ, ВАННА — НІЧ</p>
+      <p class="title">ТИТР: Вівторок</p>
+      <p>ДІВЧИНА З БЛИСКІТКАМИ сидить на краю пральної машини. Даня між її колін. Вони цілуються. Червоне світло від LED-стрічки з коридору крізь щілину дверей.</p>
+      <p>Кадр сильно розмитий по краях, тремтить, у фокусі лише її губи й блискітки на шиї. Обличчя цілком ми так і не бачимо.</p>
+      <p>Хтось гупає у двері.</p>
+      <p class="chr">ГОЛОС ІЗ-ЗА ДВЕРЕЙ</p><p class="dlg">Там хтось живий? Мені тре'!</p>
+      <p>Вони сміються одне одному в губи. Дівчина тягнеться й вимикає світло. ТЕМРЯВА. Сміх.</p>
+      <p class="cut">СКЛЕЙКА НА:</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>15</i>ІНТ. КВАРТИРА РОМИ, ВІТАЛЬНЯ — РАНОК</p>
+      <p>Безлад після вечірки: пляшки, недопалки, LED досі світиться блідо-фіолетовим при денному світлі. Рома спить у кріслі в навушниках.</p>
+      <p>Даня прокидається на дивані. Поруч спить дівчина, обличчям до спинки, без футболки, накрита його курткою. На подушці блискітки.</p>
+      <p>Він тихо встає. Шукає кросівок. Нахиляється подивитися на її обличчя — і не наважується розбудити. Він не знає її імені.</p>
+      <p>Куртку лишає на ній. Іде без куртки.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>16</i>ІНТ. КІМНАТА ДАНІ — ДЕНЬ</p>
+      <p class="title">ТИТР: Середа</p>
+      <p>Стукіт у двері. Даня завмирає на ліжку.</p>
+      <p class="chr">ВЛАСНИК (З-ЗА ДВЕРЕЙ)</p><p class="par">(англ.)</p><p class="dlg">Danya. I know you're in there. Friday. Or you're out.</p>
+      <p>Кроки йдуть. Даня сидить нерухомо.</p>
+      <p>Потім підходить до шафи. Знімає кофр із камерою. Пил. Відкриває. Знімає з камери об'єктив — найкращий, який у нього є. Кладе на стіл, фотографує на телефон.</p>
+      <p>НА ЕКРАНІ ТЕЛЕФОНУ: оголошення «Lens, perfect condition — £180». Палець вагається. «Опублікувати».</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>17</i>ІНТ. ПІД'ЇЗД — ВЕЧІР</p>
+      <p>ПОКУПЕЦЬ (30-ті) крутить об'єктив у руках. Чіпляє на свою камеру, для перевірки наводить на Даню.</p>
+      <p>ЧЕРЕЗ ЙОГО ВИДОШУКАЧ: Даня. Різко, жорстко, без жодного розмиття. Сіре обличчя, синці під очима. Вперше ми бачимо, як він виглядає насправді.</p>
+      <p class="chr">ПОКУПЕЦЬ</p><p class="par">(англ.)</p><p class="dlg">Nice glass. Why you selling?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Don't need it.</p>
+      <p class="chr">ПОКУПЕЦЬ</p><p class="par">(англ., відраховує гроші)</p><p class="dlg">Everybody needs glass, mate.</p>
+      <p>Сходами спускається Джес, на зміну. Бачить гроші, бачить об'єктив. Зупиняється. Покупець іде.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Rent?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">…Rent.</p>
+      <p>Вона киває. Хоче щось сказати. Не каже. Іде.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>18</i>ІНТ. КВАРТИРА РОМИ, ВАННА — НІЧ</p>
+      <p class="title">ТИТР: Четвер</p>
+      <p>За дверима вечірка. Телефон Дані дзвонить: відеодзвінок, МАМА. Він замикається у ванній. Сідає на край ванни. Приймає дзвінок — і одразу закриває камеру пальцем.</p>
+      <p class="chr">МАМА (З ТЕЛЕФОНУ)</p><p class="dlg">Синку! Нарешті. А чого тебе не видно?</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Камера глючить. Мам, я на роботі, тут шумно.</p>
+      <p class="chr">МАМА (З ТЕЛЕФОНУ)</p><p class="dlg">О дванадцятій ночі?</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Ну… зміна така.</p>
+      <p class="chr">МАМА (З ТЕЛЕФОНУ)</p><p class="dlg">А ти знімаєш щось? Ти ж обіцяв, що кожен день.</p>
+      <p>Довга пауза. Хтось гупає у двері, бас наростає.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Знімаю, мам. Багато знімаю. Я тобі покажу.</p>
+      <p class="chr">МАМА (З ТЕЛЕФОНУ)</p><p class="dlg">Покажи. Хоч хвилинку. Я так хочу побачити, який він, твій Лондон.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Покажу. Завтра.</p>
+      <p>Він скидає дзвінок. Піднімає очі на дзеркало. І вперше вже його власне обличчя починає розмиватися по краях, хитатися, як обличчя дівчат. Він дивиться, поки не може.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>19</i>НАТ. СХОДИ БІЛЯ ПІД'ЇЗДУ ДАНІ — СВІТАНОК</p>
+      <p class="title">ТИТР: П'ятниця, 06:50</p>
+      <p>Даня сидить на сходинках біля дверей свого будинку. Без куртки. Тремтить. Не заходить.</p>
+      <p>Джес повертається зі зміни. Бачить його. Сідає поруч. Мовчки відкручує свій термос і дає йому чай у кришці.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">I didn't ask.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">I know.</p>
+      <p>Він п'є. Руки трусяться, чай розливається. Вона не допомагає й не відводить очей.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">At work I see boys like you. Usually around four in the morning. Usually only once.</p>
+      <p>Пауза.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">I'd rather see you here.</p>
+      <p>Вона встає, відмикає двері й тримає їх відчиненими. Чекає. Даня встає і заходить.</p>
+    </div>
+  </div>
+
+  <div class="part" id="part3">
+    <h2>Частина 3. Злам</h2>
+
+    <div class="scene"><p class="slug"><i>20</i>ІНТ. КІМНАТА ДАНІ — РАНОК</p>
+      <p>Даня сидить на ліжку в тій самій позі, що в першій сцені. Синє світло. Тепер ми бачимо це збоку.</p>
+      <p>Звичний рух: фронтальна камера, запис.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Все. З завтра. Чесно.</p>
+      <p>Стоп. Відкриває галерею, щоб видалити запис, як робить щоранку. Палець зупиняється.</p>
+      <p>КРУПНО — ЕКРАН ГАЛЕРЕЇ: ряди однакових мініатюр. Його обличчя, синє світло. Він гортає вгору. Ще. Ще. Три місяці однакових відео. Вони не закінчуються.</p>
+      <p>Натискає на найстаріше. Чисте обличчя, напівусмішка, за спиною та сама кімната, ще чиста:</p>
+      <p class="chr">ДАНЯ (НА ЕКРАНІ)</p><p class="dlg">Окей. Це була перша ніч. Один раз. З завтра — резюме, камера. З завтра.</p>
+      <p>Наступне. І наступне. МОНТАЖ ВІДЕО З ТЕЛЕФОНУ, голоси накладаються:</p>
+      <p class="chr">ДАНЯ (НА ЕКРАНІ, РІЗНІ ДНІ)</p><p class="dlg">З завтра… — Все, з понеділка… — Остання п'ятниця… — Мам, я… (обривається) — З завтра… — З понеділка…</p>
+      <p>На кожному відео трохи інша деталь: помада на шиї, чужа кофта, блискітки, синець. Дівочий сміх за кадром. Речі в кімнаті за його спиною з кожним відео дедалі гірше. Голоси наростають у гул.</p>
+      <p>РІЗКА ТИША.</p>
+      <p>Даня кладе телефон екраном донизу. На столі поруч — записка Лізи й сережка. Він дивиться на них. Не плаче. Просто довго дивиться в одну точку.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>21</i>ІНТ. КІМНАТА ДАНІ — ПІЗНІШЕ</p>
+      <p>Даня відчиняє шафу. Кофр. Камера — тепер із старим китовим об'єктивом. Вмикає. Екран не світиться. Батарея сіла.</p>
+      <p>Зарядка знаходиться в шухляді, серед флаєрів і чужих резинок для волосся. Батарея заряджається. Даня сідає на підлогу навпроти.</p>
+      <p>КРУПНО: індикатор блимає червоним.</p>
+      <p>Даня чекає. Ми чекаємо разом із ним. Довгий план, нічого не відбувається. Найтихіша сцена пілоту.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>22</i>ІНТ. СПІЛЬНА КУХНЯ — РАНОК</p>
+      <p>Джес у піжамі перед сном, заварює чай. Дві чашки. Даня заходить з камерою в руках. Цього разу бере другу чашку. Сідає навпроти. Вона це помічає, але не каже.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Long night?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Long three months.</p>
+      <p>Вона киває на камеру.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">What's that for?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">I used to film weddings. Back home. My mum thinks I film here every day.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Do you?</p>
+      <p>Даня довго дивиться в чашку.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Starting today.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ., підводячись, з усмішкою)</p><p class="dlg">Then film something real. Not a wedding.</p>
+      <p>Вона йде спати. Даня випиває чай до дна.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>23</i>ІНТ. КІМНАТА ДАНІ, БІЛЯ ВІКНА — ДЕНЬ</p>
+      <p>Штори відсунуті вперше за пілот. Денне світло. Даня ставить камеру на стопку книжок, сідає перед нею. Кадр криво. Він поправляє.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(в камеру)</p><p class="dlg">Привіт. Мене звати Даня. Я три місяці в Лондоні. І я його майже не бачив. Мама просила показати.</p>
+      <p>Пауза. Відводить очі, потім повертає.</p>
+      <p class="chr">ДАНЯ</p><p class="dlg">Мам, це для тебе. День перший.</p>
+      <p>Він бере камеру й повертає до вікна.</p>
+      <p>ЙОГО КАДР (теплий, чистий, як на старих відео з приїзду): двір, білизна на мотузці, дитина на самокаті, голуби на даху, хмара, що відкриває сонце.</p>
+      <p>У кутку видошукача: червона крапка REC. Таймкод біжить.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>24</i>ІНТ. КІМНАТА ДАНІ — ВЕЧІР</p>
+      <p>Ноутбук відкритий. Але не резюме, а програма монтажу. На таймлайні — перші кадри дня: двір, білизна, чашка чаю.</p>
+      <p>Телефон вібрує. РОМА: «П'ятниця!!! Сьогодні?»</p>
+      <p>Звичний рух пальців: «д-е-?». Зупиняється. Стирає.</p>
+      <p>Друкує: «сьогодні ні». Стирає. Довго дивиться на порожнє поле.</p>
+      <p>Друкує знову: <b>«сьогодні ні»</b>. Надсилає.</p>
+      <p>Три крапки, Рома друкує. Зникають. З'являються знову. Нарешті:</p>
+      <p>РОМА: «ок. якщо що — я тут»</p>
+      <p>Даня дивиться на це довше, ніж треба. Кладе телефон. Повертається до монтажу.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>25</i>ІНТ. КОРИДОР КВАРТИРИ — ВЕЧІР</p>
+      <p>Джес у формі взувається біля дверей, збирається на зміну. З кімнати виходить Даня — у домашньому, з камерою.</p>
+      <p>Вона дивиться на нього. На камеру. На годинник.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Not tonight?</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Not tonight.</p>
+      <p>Він трохи піднімає камеру, питально.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">Can I?</p>
+      <p>Вона заворушується, поправляє волосся, сміється.</p>
+      <p class="chr">ДЖЕС</p><p class="par">(англ.)</p><p class="dlg">Make me look good.</p>
+      <p class="chr">ДАНЯ</p><p class="par">(англ.)</p><p class="dlg">You already…</p>
+      <p>Він зупиняється. Ніяково. Вона усміхається — і просто стоїть, дивлячись у об'єктив.</p>
+      <p>ЧЕРЕЗ ВИДОШУКАЧ: Джес. Різко, спокійно, без жодного тремтіння чи розмиття. Перше жіноче обличчя в пілоті, яке ми бачимо по-справжньому.</p>
+      <p>Вона бере сумку й виходить. Двері зачиняються. Даня не опускає камеру ще кілька секунд.</p>
+      <p class="cut">ЗАТЕМНЕННЯ.</p>
+    </div>
+
+    <div class="scene"><p class="slug"><i>26</i>ФІНАЛЬНИЙ КАДР</p>
+      <p>Чорний екран. Звук: сповіщення телефону.</p>
+      <p>НА ЕКРАНІ ТЕЛЕФОНУ: його перше відео. «Сьогодні ні. День 1» · Переглядів: 3. Під ним один коментар:</p>
+      <p class="card">Мама: Гарно. Ще.</p>
+      <p class="card">СЬОГОДНІ НІ</p>
+      <p class="cut">КІНЕЦЬ ПІЛОТУ.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="band notes" id="notes"><div class="wrap">
+  <h2>Як зняти дешево</h2>
+  <p class="sub">Увесь пілот знімається за 5 знімальних днів у двох квартирах і біля під'їзду, без жодного орендованого закладу.</p>
+
+  <h3>Локації</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>Локація</th><th>Сцени</th><th>Що потрібно</th></tr></thead>
+    <tbody>
+      <tr><td>Кімната Дані</td><td>1, 2, 8, 9, 11, 12, 16, 20, 21, 23, 24</td><td>Будь-яка маленька кімната з вікном; знімати у двох станах: чиста (сц. 2, старі відео) і безлад</td></tr>
+      <tr><td>Кухня й коридор тієї ж квартири</td><td>3, 10, 12, 22, 25</td><td>Два світла: вечірнє (тепла лампа) і ранкове (холодне від вікна)</td></tr>
+      <tr><td>Квартира Роми: вітальня, коридор, ванна, балкон</td><td>4, 5, 6, 12, 13, 14, 15, 18</td><td>Можна та сама квартира: інше світло (LED), інші речі на стінах. Балкона немає — відкрите вікно або кухня з витяжкою</td></tr>
+      <tr><td>Під'їзд, сходи, сходинки біля дверей</td><td>7, 17, 19</td><td>Ваш власний будинок, знімати вранці чи пізно, коли нікого нема</td></tr>
+      <tr><td>Вулиця для «відео з приїзду»</td><td>2</td><td>30–60 секунд на стару камеру вдень, будь-де на вулиці з автобусом</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="grid" style="margin-top:48px">
+    <div><h3>Ефект кайфу без бюджету</h3>
+      <p class="sub" style="margin-bottom:14px">Дівчата ночі можуть бути в фокусі, але кадр навколо них «пливе». Чим глибше в тиждень, тим сильніший ефект. Джес — завжди різко.</p>
+      <ul>
+        <li><b>Вазелін на фільтрі.</b> Дешевий UV-фільтр, тонкий шар вазеліну по краях, центр чистий. Обличчя різке, краї пливуть. На сам об'єктив не мазати.</li>
+        <li><b>Фріленсинг.</b> Зняти об'єктив і тримати біля матриці, трохи нахиляючи. Живий непередбачуваний розфокус і засвітки. Безкоштовно.</li>
+        <li><b>Довга витримка з рук.</b> 1/8–1/15 с: LED розтягуються в смуги, рух розмазується. Акторам тримати обличчя майже нерухомими.</li>
+        <li><b>Призма або склянка</b> біля об'єктива дає двоїння й веселкові відблиски.</li>
+        <li><b>DaVinci Resolve (безкоштовно).</b> Radial Blur, Lens Blur з маскою на обличчі, легкий Camera Shake, хроматична аберація по краях.</li>
+        <li><b>Світло вечірок.</b> Дві LED-стрічки з пультом (червоний + фіолетовий), дим або вейп, верхнє світло вимкнене.</li>
+        <li><b>Звук «під водою».</b> Low-Pass + реверберація на музиці, лише в моменти кайфу.</li>
+      </ul></div>
+    <div><h3>Сцени близькості</h3><ul>
+      <li><b>Правило пілоту:</b> поцілунок → початок роздягання → світло гасне / затемнення → ранок. Глядач додумує сам. Рівень 16+, без оголення.</li>
+      <li><b>Вимикач як склейка.</b> Лампа (сц. 8), світло у ванній (сц. 14), таймер у під'їзді (сц. 7). Один звук «клац» щоразу стає сигналом для глядача.</li>
+      <li><b>Ранок розповідає решту:</b> зім'ята половина ліжка, сережка, записка, чужа резинка, його куртка на чужих плечах.</li>
+      <li><b>На майданчику:</b> кожен дотик обговорений з акторами заздалегідь; на зйомці лише оператор і режисер; акторка лишається в білизні або топі; будь-хто може сказати «стоп». Усі актори повнолітні. Вживання лише реквізитом і поза кадром.</li>
+    </ul></div>
+  </div>
+
+  <h3 style="margin-top:48px">План зйомки</h3>
+  <div class="scroll"><table class="stack">
+    <thead><tr><th>День</th><th>Де</th><th>Сцени</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Кімната Дані, чиста + вулиця вдень</td><td>Старі відео з приїзду, перші «з завтра», 21, 23, 24</td></tr>
+      <tr><td>2</td><td>Квартира Роми, ніч (друзі як масовка)</td><td>4, 5, 6, 12 (вечірки), 14</td></tr>
+      <tr><td>3</td><td>Квартира Роми, тихі сцени</td><td>13, 15, 18</td></tr>
+      <tr><td>4</td><td>Кімната Дані, безлад + під'їзд</td><td>1, 2, 7, 8, 9, 11, 16, 17, 20, усі «з завтра» для галереї</td></tr>
+      <tr><td>5</td><td>Кухня, коридор, сходинки (Джес)</td><td>3, 10, 12 (ранки), 19, 22, 25</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:16px">Три місяці відео «з завтра» для галереї знімаються за один вечір: 30–40 дублів на телефон, щоразу нова футболка, грим (блискітки, помада, тіні під очима) і дедалі більше речей на підлозі за спиною.</p>
+</div></section>
+
+<footer><b><a href="../" style="color:inherit">Сьогодні ні</a></b><span>Пілот вебсеріалу · сценарій, чернетка 2</span></footer>
+
+<script>
+{
+  const svg = document.getElementById('city');
+  let s = 20261208;
+  const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const NS = 'http://www.w3.org/2000/svg';
+  let h = '';
+  h += '<defs><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ea2c4" stop-opacity="0"/><stop offset="1" stop-color="#8ea2c4" stop-opacity=".35"/></linearGradient></defs>';
+  h += '<rect x="0" y="380" width="1200" height="220" fill="url(#glow)"/>';
+  for (let i = 0; i < 60; i++) h += `<circle cx="${(r()*1200).toFixed(0)}" cy="${(r()*260).toFixed(0)}" r="${(r()*1.2+.3).toFixed(1)}" fill="#cfd8ec" opacity="${(r()*.5+.2).toFixed(2)}"/>`;
+  const layer = (base, minH, maxH, fill, lit, winOp) => {
+    let x = -20, out = '';
+    while (x < 1220) {
+      const w = 40 + r() * 90, bh = minH + r() * (maxH - minH), y = base - bh;
+      out += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${(bh + 200).toFixed(0)}" fill="${fill}"/>`;
+      if (r() < .25) out += `<rect x="${(x + w*.3).toFixed(0)}" y="${(y - 18).toFixed(0)}" width="${(w*.12).toFixed(0)}" height="18" fill="${fill}"/>`;
+      if (lit) for (let wy = y + 12; wy < base - 10; wy += 18) for (let wx = x + 8; wx < x + w - 10; wx += 14) {
+        if (r() < lit) out += `<rect x="${wx.toFixed(0)}" y="${wy.toFixed(0)}" width="6" height="8" fill="${r() < .85 ? '#f2d9a0' : '#9fc4ff'}" opacity="${winOp}"/>`;
+      }
+      x += w + r() * 6;
+    }
+    return out;
+  };
+  h += layer(470, 60, 200, '#1a2442', 0, 0);
+  h += layer(520, 60, 190, '#121a31', .07, .55);
+  h += layer(565, 50, 150, '#0a0f1e', .1, .9);
+  h += '<rect x="0" y="560" width="1200" height="40" fill="#070a14"/>';
+  h += '<rect x="0" y="570" width="1200" height="2" fill="#2a3557"/>';
+  h += '<g class="bus"><g transform="translate(0,468)">'
+     + '<ellipse cx="90" cy="100" rx="96" ry="6" fill="#000" opacity=".5"/>'
+     + '<rect x="0" y="0" width="180" height="96" rx="10" fill="#e0302a"/>'
+     + '<rect x="0" y="46" width="180" height="4" fill="#a81f1b"/>'
+     + '<rect x="0" y="0" width="180" height="10" rx="8" fill="#ff5a4f" opacity=".5"/>'
+     + [0,1,2,3,4].map(i => `<rect x="${12 + i*33}" y="14" width="26" height="24" rx="3" fill="#f6dfa6"/>`).join('')
+     + [0,1,2,3].map(i => `<rect x="${12 + i*33}" y="56" width="26" height="22" rx="3" fill="#f6dfa6" opacity=".9"/>`).join('')
+     + '<rect x="146" y="56" width="22" height="34" rx="2" fill="#3a1010"/>'
+     + '<rect x="160" y="18" width="16" height="10" fill="#111"/><text x="168" y="26" font-size="8" fill="#ffb347" text-anchor="middle" font-family="monospace">N29</text>'
+     + '<circle cx="38" cy="96" r="11" fill="#111"/><circle cx="142" cy="96" r="11" fill="#111"/>'
+     + '<circle cx="38" cy="96" r="4" fill="#555"/><circle cx="142" cy="96" r="4" fill="#555"/>'
+     + '<rect x="176" y="70" width="6" height="8" fill="#fff6cc"/>'
+     + '</g></g>';
+  svg.innerHTML = h;
+
+  const links = [...document.querySelectorAll('nav a')];
+  const secs = links.map(a => document.querySelector(a.getAttribute('href')));
+  const spy = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) links.forEach((a, i) => a.classList.toggle('on', secs[i] === e.target));
+    });
+  }, { rootMargin: '-40% 0px -55% 0px' });
+  secs.forEach(x => x && spy.observe(x));
+
+  new MutationObserver(() => {
+    for (const c of document.querySelectorAll('.stack td:not([data-l])')) {
+      let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+      c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+    }
+  }).observe(document, { childList: true, subtree: true });
+  for (const c of document.querySelectorAll('.stack td')) {
+    let i = 0, p = c; while ((p = p.previousElementSibling)) i += p.colSpan;
+    c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+  }
+}
+</script>
+</body>
+</html>
